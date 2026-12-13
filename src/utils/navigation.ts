@@ -11,13 +11,13 @@ export const NAV_ITEMS: NavItem[] = [
     id: 'product-3d',
     href: '#product-3d',
     label: 'ผลิตภัณฑ์',
-    matchesIds: ['product-3d', 'story'],
+    matchesIds: ['product-3d', 'story', 'texture'],
   },
   {
     id: 'ingredients',
     href: '#ingredients',
     label: 'ส่วนผสม',
-    matchesIds: ['ingredients', 'texture'],
+    matchesIds: ['ingredients'],
   },
   {
     id: 'highlights',

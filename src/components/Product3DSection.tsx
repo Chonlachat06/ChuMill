@@ -1,229 +1,120 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Image as ImageIcon, Loader2, Pause, Play, RotateCcw } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
-import { PRODUCT_3D_CONFIG } from '../config/brandConfig';
-import {
-  createChuMillJarViewer,
-  type ChuMillJarViewerController,
-} from '../three/chuMillJarScene';
+import React from 'react';
+import { motion } from 'motion/react';
+import { SectionCss3DJar } from './Css3DJarLayers';
 import { SparkleStar } from './Doodles';
+import { useScrollStory } from './ScrollStoryTrack';
 
 export const Product3DSection: React.FC = () => {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const canvasMountRef = useRef<HTMLDivElement | null>(null);
-  const controllerRef = useRef<ChuMillJarViewerController | null>(null);
+  const {
+    reducedMotion,
+    desktopFloatingActive,
+    pointerOffset,
+    showcasePedestalRef,
+  } = useScrollStory();
 
-  const shouldReduceMotion = useReducedMotion() ?? false;
-  const [inView, setInView] = useState(false);
-  const [viewMode, setViewMode] = useState<'3d' | 'static'>('3d');
-  const [isLoading, setIsLoading] = useState(true);
-  const [modelSource, setModelSource] = useState<'glb' | 'procedural' | null>(null);
-  const [autoRotate, setAutoRotate] = useState(!shouldReduceMotion);
-  const [loadError, setLoadError] = useState(false);
-
-  // Lazy load 3D viewer when section approaches viewport
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-
-    if (typeof IntersectionObserver === 'undefined') {
-      setInView(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '250px' },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  // Mount Three.js scene once when inView and in 3D mode
-  useEffect(() => {
-    if (!inView || viewMode !== '3d') return;
-    const mount = canvasMountRef.current;
-    if (!mount) return;
-
-    setIsLoading(true);
-    setLoadError(false);
-
-    const controller = createChuMillJarViewer({
-      container: mount,
-      glbUrl: PRODUCT_3D_CONFIG.glbUrl,
-      initialAutoRotate: autoRotate,
-      prefersReducedMotion: shouldReduceMotion,
-      onReady: (source) => {
-        setModelSource(source);
-        setIsLoading(false);
-      },
-      onError: () => {
-        setLoadError(true);
-        setIsLoading(false);
-        setViewMode('static');
-      },
-    });
-
-    controllerRef.current = controller;
-
-    return () => {
-      controller?.dispose();
-      controllerRef.current = null;
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (reducedMotion) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const nx = ((event.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2;
+    const ny = ((event.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2;
+    pointerOffset.current = {
+      x: Math.max(-1, Math.min(1, nx)),
+      y: Math.max(-1, Math.min(1, ny)),
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView, viewMode, shouldReduceMotion]);
-
-  const handleToggleAutoRotate = () => {
-    const next = !autoRotate;
-    setAutoRotate(next);
-    controllerRef.current?.setAutoRotate(next);
+    window.dispatchEvent(new CustomEvent('chumill:story-update'));
   };
 
-  const handleResetCamera = () => {
-    controllerRef.current?.resetCamera();
-  };
-
-  const handleToggleFallback = () => {
-    setViewMode((prev) => (prev === '3d' ? 'static' : '3d'));
+  const handlePointerLeave = () => {
+    pointerOffset.current = { x: 0, y: 0 };
+    window.dispatchEvent(new CustomEvent('chumill:story-update'));
   };
 
   return (
     <section
       id="product-3d"
-      ref={sectionRef}
       className="product_3d_section py-16 sm:py-24 bg-[#FFF7D6]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-2xl mx-auto space-y-3 mb-10"
+          className="text-center lg:text-left max-w-xl lg:max-w-lg mx-auto lg:mx-0 space-y-3 mb-10"
         >
-          <div className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-[#C82E6F]">
+          <div className="inline-flex items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm font-medium text-[#C82E6F]">
             <SparkleStar className="w-4 h-4" color="#F6BE45" />
-            <span>Interactive 3D Product</span>
+            <span>Scroll-Linked CSS 3D</span>
             <span aria-hidden="true">·</span>
-            <span>มุมมองผลิตภัณฑ์ 360 องศา</span>
+            <span>มุมมองผลิตภัณฑ์จริงในมิติ 3 มิติ</span>
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl font-semibold text-[#482719]">
-            สำรวจกระปุก ChuMill แบบ 3 มิติ
+            สำรวจกระปุก ChuMill ในมิติ 3D
           </h2>
           <p className="text-sm sm:text-base text-[#704938] leading-relaxed">
-            ลากเพื่อหมุนชมรอบด้าน 360 องศา เลื่อนเมาส์หรือใช้นิ้วเพื่อซูม และปรับมุมมองได้ตามต้องการ
+            เลื่อนหน้าจอเพื่อสัมผัสมุมหมุน แสงสะท้อน และความลึกของบรรจุภัณฑ์จริงอย่างต่อเนื่อง
           </p>
         </motion.div>
 
-        {/* 3D Viewport Stage */}
+        {/* Scroll-Linked CSS 3D Stage */}
         <div
-          className="product_3d_viewer relative rounded-[2.5rem] bg-[#FFFDF5] border border-[#482719]/10 shadow-sm overflow-hidden"
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
           data-testid="product-3d-stage"
-          data-view-mode={viewMode}
-          data-model-source={modelSource ?? 'pending'}
+          className="product_3d_viewer relative rounded-[2.5rem] bg-[#FFFDF5] border border-[#482719]/10 shadow-sm overflow-hidden"
         >
-          <div className="relative w-full h-[400px] sm:h-[480px] lg:h-[520px]">
-            {viewMode === '3d' ? (
-              <>
-                <div
-                  ref={canvasMountRef}
-                  data-testid="product-3d-canvas-mount"
-                  className="w-full h-full cursor-grab active:cursor-grabbing"
-                />
-
-                {isLoading && (
-                  <div
-                    role="status"
-                    className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#FFFDF5] z-10"
-                  >
-                    <Loader2
-                      className="w-8 h-8 text-[#D63B7B] animate-spin"
-                      aria-hidden="true"
-                    />
-                    <p className="text-sm font-medium text-[#482719]">
-                      กำลังเตรียมโมเดล 3D ChuMill...
-                    </p>
-                  </div>
-                )}
-              </>
-            ) : (
-              <div className="w-full h-full flex items-center justify-center p-6 bg-[#FFFDF5]">
-                <img
-                  src={PRODUCT_3D_CONFIG.fallbackImage}
-                  alt={PRODUCT_3D_CONFIG.fallbackAlt}
-                  referrerPolicy="no-referrer"
-                  className="max-h-full w-auto max-w-full rounded-3xl object-contain shadow-sm"
-                />
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center min-h-0 sm:min-h-[420px] lg:min-h-[440px] py-8 sm:py-10 px-4 sm:px-8 gap-4">
+            {/* Left Unboxed Editorial Packaging Annotations (Desktop) */}
+            <div className="hidden lg:flex lg:col-span-3 flex-col gap-8 text-left pr-2">
+              <div className="space-y-1 border-b border-[#482719]/10 pb-4">
+                <p className="text-xs font-medium text-[#C82E6F]">01 · ฝาชมพูซิกเนเจอร์</p>
+                <p className="text-sm font-medium text-[#482719]">ฝาปิดสีชมพูเงางาม</p>
+                <p className="text-xs text-[#704938] leading-relaxed">
+                  สะท้อนแสงเงาอย่างนุ่มนวลพร้อมดีไซน์ขอบโค้งมนตามบรรจุภัณฑ์จริง
+                </p>
               </div>
-            )}
+              <div className="space-y-1">
+                <p className="text-xs font-medium text-[#C82E6F]">02 · เอกลักษณ์ฉลากหน้า</p>
+                <p className="text-sm font-medium text-[#482719]">ChuMill Honey Vanilla</p>
+                <p className="text-xs text-[#704938] leading-relaxed">
+                  คงสีครีมละมุน ลายผึ้ง และตัวอักษรคมชัดในทุกมุมเอียง
+                </p>
+              </div>
+            </div>
 
-            {/* Unified Compact Bottom Control Dock (Zero backdrop-blur over WebGL) */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 w-[calc(100%-2rem)] sm:w-auto">
-              <div className="flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/95 border border-[#482719]/12 px-3 py-2 shadow-md">
-                {viewMode === '3d' && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={handleToggleAutoRotate}
-                      aria-pressed={autoRotate}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 min-h-[38px] text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                        autoRotate
-                          ? 'bg-[#D63B7B] text-white'
-                          : 'bg-[#FFF7D6] text-[#482719] hover:bg-[#F6BE45]/35'
-                      }`}
-                    >
-                      {autoRotate ? (
-                        <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      ) : (
-                        <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      )}
-                      <span>หมุนอัตโนมัติ: {autoRotate ? 'เปิด' : 'ปิด'}</span>
-                    </button>
+            {/* Center Open Spatial Stage Pedestal */}
+            <div
+              ref={showcasePedestalRef}
+              data-testid="showcase-3d-pedestal"
+              className="lg:col-span-6 relative h-[270px] sm:h-[340px] lg:h-[380px] flex items-center justify-center"
+            >
+              {!desktopFloatingActive && (
+                <SectionCss3DJar
+                  variant="showcase"
+                  reducedMotion={reducedMotion}
+                  sizeClassName="w-full max-w-[350px] sm:max-w-[420px] aspect-[3/2] mx-auto"
+                />
+              )}
+            </div>
 
-                    <button
-                      type="button"
-                      onClick={handleResetCamera}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFBEB] hover:bg-[#FFF7D6] text-[#482719] border border-[#482719]/12 px-3.5 py-2 min-h-[38px] text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>Reset Camera</span>
-                    </button>
-                  </>
-                )}
-
-                {!loadError && (
-                  <button
-                    type="button"
-                    onClick={handleToggleFallback}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFBEB] hover:bg-[#FFF7D6] text-[#482719] border border-[#482719]/12 px-3.5 py-2 min-h-[38px] text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer"
-                  >
-                    <ImageIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{viewMode === '3d' ? 'ดูภาพถ่ายสินค้า' : 'กลับสู่มุมมอง 3D'}</span>
-                  </button>
-                )}
+            {/* Right Unboxed Editorial Packaging Annotations (Desktop) */}
+            <div className="hidden lg:flex lg:col-span-3 flex-col gap-8 text-right pl-2">
+              <div className="space-y-1 border-b border-[#482719]/10 pb-4">
+                <p className="text-xs font-medium text-[#C82E6F]">03 · เลเยอร์ความลึก 3D</p>
+                <p className="text-sm font-medium text-[#482719]">เงาพื้นและแสงโอบหลัง</p>
+                <p className="text-xs text-[#704938] leading-relaxed">
+                  ขยับตอบรับกับระยะการเลื่อนเพื่อสร้างมิติความตื้นลึกแบบหลายชั้น
+                </p>
+              </div>
+              <div className="space-y-1">
+                <p className="text-xs font-medium text-[#C82E6F]">04 · ภาพสินค้าจริง</p>
+                <p className="text-sm font-medium text-[#482719]">300 ml จริงทุกสัดส่วน</p>
+                <p className="text-xs text-[#704938] leading-relaxed">
+                  ไม่บิดเบี้ยวรูปทรงหรือดัดแปลงรายละเอียดบนฉลากบรรจุภัณฑ์
+                </p>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Helpful Interaction & GLB Placeholder Note */}
-        <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#704938] px-2">
-          <p>
-            วิธีใช้งาน: ลากเพื่อหมุน 360° · เลื่อน Scroll หรือจีบนิ้วเพื่อซูมเข้า-ออก
-          </p>
-          <p className="text-[#704938]/90">
-            {loadError
-              ? 'กำลังแสดงภาพถ่ายผลิตภัณฑ์จริง (Fallback Mode)'
-              : modelSource === 'glb'
-                ? 'กำลังแสดงโมเดล 3D จากไฟล์ GLB ทางการ'
-                : PRODUCT_3D_CONFIG.glbPlaceholderNote}
-          </p>
         </div>
       </div>
     </section>

@@ -60,6 +60,21 @@
   animation: chumill-sparkle 4s ease-in-out infinite;
 }
 
+.chumill-css3d-perspective {
+  perspective: 1200px;
+  perspective-origin: 50% 48%;
+}
+
+.chumill-css3d-preserve {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.chumill-css3d-layer {
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -67,5 +82,11 @@
   .animate-float-gentle,
   .animate-sparkle-gentle {
     animation: none !important;
+  }
+  .chumill-css3d-preserve,
+  .chumill-css3d-layer {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
   }
 }

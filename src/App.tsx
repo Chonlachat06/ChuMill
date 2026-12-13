@@ -7,6 +7,7 @@ import React, { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import type { SalesChannelConfig } from './config/brandConfig';
 import { resolveActiveNavId, type SectionRect } from './utils/navigation';
+import { ScrollStoryTrack } from './components/ScrollStoryTrack';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { Product3DSection } from './components/Product3DSection';
@@ -23,8 +24,8 @@ const TRACKED_SECTION_IDS = [
   'hero',
   'product-3d',
   'story',
-  'ingredients',
   'texture',
+  'ingredients',
   'highlights',
   'product-info',
   'contact',
@@ -80,17 +81,19 @@ export default function App() {
         <Header activeNavId={activeNavId} onOpenInquiry={() => openModal('inquiry')} />
 
         <main className="flex-1">
-          <HeroSection />
-          <Product3DSection />
-          <StorySection />
-          <IngredientsSection />
+          <ScrollStoryTrack>
+            <HeroSection />
+            <Product3DSection />
+            <StorySection />
+          </ScrollStoryTrack>
           <TextureSection />
+          <IngredientsSection />
           <BenefitsSection />
           <ProductInfoSection />
           <ContactSection onOpenInquiry={(channel) => openModal('channels', channel)} />
         </main>
 
-        <Footer onOpenInquiry={() => openModal('channels')} />
+        <Footer />
 
         <InquiryModal
           isOpen={modalOpen}

@@ -108,7 +108,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                 {selectedChannel.name}: {selectedChannel.placeholderNote}
               </p>
               <p className="mt-1 text-xs text-[#704938]">
-                คุณสามารถเตรียมข้อความสอบถามไว้ด้านล่างเพื่อส่งถึงทีมงานทันทีเมื่อเปิดลิงก์ทางการ
+                สามารถคัดลอกข้อความสอบถามด้านล่างเพื่อส่งถึงทีมงานทาง Facebook หรือ Instagram ได้ทันทีค่ะ
               </p>
             </div>
           )}
@@ -215,7 +215,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
                       </a>
                     ) : (
                       <span className="text-xs text-[#704938]/80 whitespace-nowrap shrink-0">
-                        รออัปเดตลิงก์
+                        ยังไม่มีช่องทาง
                       </span>
                     )}
                   </div>

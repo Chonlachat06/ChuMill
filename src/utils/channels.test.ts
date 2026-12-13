@@ -58,16 +58,26 @@ test('getChannelStatus returns trimmed href when configured', () => {
   assert.equal(status.href, 'https://facebook.com/chumill.official');
 });
 
-test('default SALES_CHANNELS include Facebook, Instagram, LINE with zero fake links', () => {
+test('SALES_CHANNELS configure official Facebook and Instagram links while LINE stays unlinked', () => {
   assert.deepEqual(
     SALES_CHANNELS.map((c) => c.id),
     ['facebook', 'instagram', 'line'],
   );
-  assert.equal(countConfiguredChannels(SALES_CHANNELS), 0);
+  assert.equal(countConfiguredChannels(SALES_CHANNELS), 2);
+  const facebook = SALES_CHANNELS.find((c) => c.id === 'facebook')!;
+  const instagram = SALES_CHANNELS.find((c) => c.id === 'instagram')!;
+  const line = SALES_CHANNELS.find((c) => c.id === 'line')!;
+  assert.equal(
+    facebook.url,
+    'https://web.facebook.com/profile.php?id=61581927284967&locale=th_TH',
+  );
+  assert.equal(instagram.url, 'https://www.instagram.com/chumill.store/');
+  assert.equal(getChannelStatus(line).isReady, false);
 });
 
-test('PRODUCT_3D_CONFIG keeps glbUrl unpopulated placeholder and valid fallback image', () => {
-  assert.equal(isConfiguredChannelUrl(PRODUCT_3D_CONFIG.glbUrl), false);
+test('PRODUCT_3D_CONFIG references real isolated product jar PNG and valid fallback image', () => {
+  assert.ok(PRODUCT_3D_CONFIG.primaryImage.startsWith('/assets/aistudio/'));
+  assert.ok(PRODUCT_3D_CONFIG.primaryImage.endsWith('.png'));
   assert.ok(PRODUCT_3D_CONFIG.fallbackImage.startsWith('/assets/aistudio/'));
 });
 

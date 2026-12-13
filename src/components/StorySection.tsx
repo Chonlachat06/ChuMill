@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { BRAND_CONTENT, PRODUCT_ASSETS } from '../config/brandConfig';
+import React from 'react';
+import { motion } from 'motion/react';
+import { BRAND_CONTENT } from '../config/brandConfig';
+import { SectionCss3DJar } from './Css3DJarLayers';
 import { HeartDoodle, HoneyDrop, SparkleStar } from './Doodles';
+import { useScrollStory } from './ScrollStoryTrack';
 
 const STORY_SENSORY_NOTES = [
   {
@@ -28,8 +30,7 @@ const STORY_SENSORY_NOTES = [
 ] as const;
 
 export const StorySection: React.FC = () => {
-  const [imgErr, setImgErr] = useState(false);
-  const shouldReduceMotion = useReducedMotion() ?? false;
+  const { reducedMotion, desktopFloatingActive, storyPedestalRef } = useScrollStory();
 
   return (
     <section
@@ -38,37 +39,35 @@ export const StorySection: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Editorial Product Image Reveal */}
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96, y: 16 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5"
-          >
-            <div className="rounded-[2.25rem] bg-[#FFFBEB] p-3 border border-[#482719]/10 shadow-sm overflow-hidden group">
-              <div className="aspect-square rounded-[1.75rem] overflow-hidden bg-white">
-                {!imgErr ? (
-                  <img
-                    src={PRODUCT_ASSETS.ingredientsTexture}
-                    alt="กระปุก ChuMill Mochi Honey Vanilla Scrub ท่ามกลางเนื้อสครับวิปครีมสีทอง"
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    onError={() => setImgErr(true)}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center p-6 text-sm text-[#704938]">
-                    {BRAND_CONTENT.brandName} — {BRAND_CONTENT.productNameEn}
-                  </div>
-                )}
-              </div>
-            </div>
-          </motion.div>
+          {/* Left CSS 3D Pedestal Receiver */}
+          <div className="lg:col-span-5">
+            <div
+              ref={storyPedestalRef}
+              data-testid="story-3d-pedestal"
+              className="relative min-h-[300px] sm:min-h-[380px] lg:min-h-[420px] rounded-[2.25rem] bg-[#FFFBEB] p-5 border border-[#482719]/10 shadow-sm flex flex-col items-center justify-center overflow-visible"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-4 rounded-[1.75rem] bg-[radial-gradient(circle_at_50%_45%,#FFFFFF_0%,#FFF7D6_75%,rgba(246,190,69,0.12)_100%)]"
+              />
 
-          {/* Editorial Copy & Highlights */}
+              {!desktopFloatingActive && (
+                <SectionCss3DJar
+                  variant="story"
+                  reducedMotion={reducedMotion}
+                  sizeClassName="w-full max-w-[340px] sm:max-w-[380px] aspect-[3/2] mx-auto"
+                />
+              )}
+
+              <p className="relative z-10 mt-auto pt-3 text-xs font-medium text-[#704938]/90 text-center">
+                {BRAND_CONTENT.brandName} · {BRAND_CONTENT.productNameTh}
+              </p>
+            </div>
+          </div>
+
+          {/* Right Editorial Copy & Highlights */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -99,7 +98,7 @@ export const StorySection: React.FC = () => {
               {STORY_SENSORY_NOTES.map((item, idx) => (
                 <motion.div
                   key={item.index}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+                  initial={reducedMotion ? false : { opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{

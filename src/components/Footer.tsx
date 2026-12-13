@@ -2,11 +2,7 @@ import React from 'react';
 import { BRAND_CONTENT, SALES_CHANNELS } from '../config/brandConfig';
 import { getChannelStatus } from '../utils/channels';
 
-interface FooterProps {
-  onOpenInquiry: () => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onOpenInquiry }) => {
+export const Footer: React.FC = () => {
   return (
     <footer className="footer_component bg-white border-t border-[#482719]/10 py-12 sm:py-14">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -33,11 +29,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInquiry }) => {
               <li>
                 <a href="#hero" className="hover:text-[#C82E6F] transition-colors">
                   หน้าแรก
-                </a>
-              </li>
-              <li>
-                <a href="#product-3d" className="hover:text-[#C82E6F] transition-colors">
-                  ผลิตภัณฑ์ 3D
                 </a>
               </li>
               <li>
@@ -74,13 +65,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInquiry }) => {
                         {channel.buttonLabel}
                       </a>
                     ) : (
-                      <button
-                        type="button"
-                        onClick={onOpenInquiry}
-                        className="text-xs text-[#704938]/80 hover:text-[#C82E6F] underline decoration-dotted cursor-pointer"
-                      >
-                        รออัปเดตลิงก์ทางการ
-                      </button>
+                      <span className="text-xs text-[#704938]/75">
+                        ยังไม่มีช่องทาง
+                      </span>
                     )}
                   </li>
                 );

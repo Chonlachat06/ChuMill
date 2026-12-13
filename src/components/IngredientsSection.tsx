@@ -59,31 +59,100 @@ const IngredientIllustration: React.FC<{ id: IngredientItem['id'] }> = ({ id }) 
     );
   }
 
+  if (id === 'salt-scrub') {
+    return (
+      <svg viewBox="0 0 96 96" className="w-24 h-24" fill="none" aria-hidden="true">
+        <circle cx="48" cy="48" r="44" fill="#FFF7D6" />
+        <polygon
+          points="48,20 64,34 58,56 38,56 32,34"
+          fill="#FFFFFF"
+          stroke="#482719"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        <polygon
+          points="27,48 39,54 36,68 23,66 20,56"
+          fill="#FFF7D6"
+          stroke="#482719"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        <polygon
+          points="68,46 78,54 74,69 61,67 59,55"
+          fill="#FFFFFF"
+          stroke="#482719"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        <circle cx="48" cy="39" r="3" fill="#F15B98" />
+      </svg>
+    );
+  }
+
+  if (id === 'vitamin-b3') {
+    return (
+      <svg viewBox="0 0 96 96" className="w-24 h-24" fill="none" aria-hidden="true">
+        <circle cx="48" cy="48" r="44" fill="#FFF7D6" />
+        <circle cx="48" cy="48" r="24" fill="#FFE6F0" stroke="#482719" strokeWidth="2.4" />
+        <text
+          x="48"
+          y="54"
+          textAnchor="middle"
+          fill="#D63B7B"
+          fontSize="18"
+          fontWeight="700"
+          fontFamily="Prompt, sans-serif"
+        >
+          B3
+        </text>
+        <circle cx="71" cy="27" r="4.5" fill="#F6BE45" stroke="#482719" strokeWidth="1.8" />
+      </svg>
+    );
+  }
+
+  if (id === 'vitamin-e') {
+    return (
+      <svg viewBox="0 0 96 96" className="w-24 h-24" fill="none" aria-hidden="true">
+        <circle cx="48" cy="48" r="44" fill="#FFF7D6" />
+        <path
+          d="M48 22C48 22 68 41 68 56C68 67 59 75 48 75C37 75 28 67 28 56C28 41 48 22 48 22Z"
+          fill="#F6BE45"
+          fillOpacity="0.88"
+          stroke="#482719"
+          strokeWidth="2.4"
+        />
+        <text
+          x="48"
+          y="60"
+          textAnchor="middle"
+          fill="#482719"
+          fontSize="19"
+          fontWeight="700"
+          fontFamily="Prompt, sans-serif"
+        >
+          E
+        </text>
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 96 96" className="w-24 h-24" fill="none" aria-hidden="true">
       <circle cx="48" cy="48" r="44" fill="#FFF7D6" />
-      <polygon
-        points="48,20 64,34 58,56 38,56 32,34"
-        fill="#FFFFFF"
-        stroke="#482719"
-        strokeWidth="2.4"
-        strokeLinejoin="round"
-      />
-      <polygon
-        points="27,48 39,54 36,68 23,66 20,56"
-        fill="#FFF7D6"
-        stroke="#482719"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-      />
-      <polygon
-        points="68,46 78,54 74,69 61,67 59,55"
-        fill="#FFFFFF"
-        stroke="#482719"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-      />
-      <circle cx="48" cy="39" r="3" fill="#F15B98" />
+      <circle cx="48" cy="48" r="23" fill="#FFFBEB" stroke="#482719" strokeWidth="2.4" />
+      <circle cx="48" cy="48" r="17" fill="#F6BE45" fillOpacity="0.45" />
+      <text
+        x="48"
+        y="55"
+        textAnchor="middle"
+        fill="#D63B7B"
+        fontSize="20"
+        fontWeight="700"
+        fontFamily="Prompt, sans-serif"
+      >
+        C
+      </text>
+      <path d="M24 28L27 21L30 28L37 31L30 34L27 41L24 34L17 31L24 28Z" fill="#F15B98" />
     </svg>
   );
 };
@@ -115,12 +184,12 @@ export const IngredientsSection: React.FC = () => {
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[#704938] max-w-md">
-            คัดสรรส่วนผสมหลักที่ผสานกันอย่างลงตัวในเนื้อวิปครีมสีทองของ ChuMill
+            คัดสรร 6 ส่วนผสมสำคัญที่ผสานกันอย่างลงตัวในเนื้อวิปครีมสีทองของ ChuMill
           </p>
         </motion.div>
 
-        {/* 3 Ingredient Cards */}
-        <div className="ingredients_grid grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* 6 Ingredient Cards */}
+        <div className="ingredients_grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {KEY_INGREDIENTS.map((item, idx) => {
             const isSelected = item.id === selectedId;
             return (
@@ -132,7 +201,7 @@ export const IngredientsSection: React.FC = () => {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
                   duration: 0.45,
-                  delay: idx * 0.08,
+                  delay: (idx % 3) * 0.07,
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 onClick={() => setSelectedId(item.id)}
@@ -210,7 +279,7 @@ export const IngredientsSection: React.FC = () => {
               {selectedIngredient.description}
             </p>
             <div className="pt-2 border-t border-[#482719]/10 text-sm text-[#482719]/80">
-              ผสานทั้ง 3 ส่วนผสมหลักในเนื้อวิปครีมสีทองนุ่มเด้ง เพื่อให้สัมผัสการสครับผิวที่อ่อนโยนและน่าประทับใจ
+              ผสานทั้ง 6 ส่วนผสมสำคัญในเนื้อวิปครีมสีทองนุ่มเด้ง เพื่อให้สัมผัสการสครับผิวที่อ่อนโยนและน่าประทับใจ
             </div>
           </div>
         </div>

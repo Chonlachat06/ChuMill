@@ -11,6 +11,8 @@ const BenefitIcon: React.FC<{ id: string }> = ({ id }) => {
       return <Droplets className="w-5 h-5 text-[#D63B7B]" aria-hidden="true" />;
     case 'smooth':
       return <Sun className="w-5 h-5 text-[#D63B7B]" aria-hidden="true" />;
+    case 'fragrance-free':
+    case 'silicone-free':
     case 'paraben-free':
     case 'alcohol-free':
       return <ShieldCheck className="w-5 h-5 text-[#D63B7B]" aria-hidden="true" />;
@@ -41,7 +43,7 @@ export const BenefitsSection: React.FC = () => {
             {BRAND_CONTENT.highlightsHeading}
           </h2>
           <p className="text-sm sm:text-base text-[#704938]">
-            คุณสมบัติที่ระบุอยู่ในสื่อผลิตภัณฑ์อย่างเป็นทางการของแบรนด์ ChuMill
+            คุณสมบัติและสูตรปราศจากสารที่กำหนดอย่างเป็นทางการของแบรนด์ ChuMill
           </p>
         </motion.div>
 
@@ -78,8 +80,8 @@ export const BenefitsSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Bottom 2 Formula Highlights */}
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Product Free From Grid (4 Verified Free-From Claims) */}
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {formulaBenefits.map((benefit, idx) => (
             <motion.div
               key={benefit.id}
@@ -88,32 +90,28 @@ export const BenefitsSection: React.FC = () => {
               viewport={{ once: true, amount: 0.2 }}
               transition={{
                 duration: 0.45,
-                delay: idx * 0.08,
+                delay: idx * 0.06,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="rounded-3xl bg-[#FFFBEB] p-7 border border-[#F15B98]/20 flex items-start gap-5 transition-transform duration-200 hover:-translate-y-0.5"
+              className="rounded-3xl bg-[#FFFBEB] p-6 border border-[#F15B98]/22 flex flex-col gap-3.5 transition-transform duration-200 hover:-translate-y-0.5"
             >
-              <div className="w-12 h-12 rounded-2xl bg-white border border-[#482719]/8 flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-white border border-[#482719]/8 flex items-center justify-center shrink-0">
                 <BenefitIcon id={benefit.id} />
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 <p className="text-xs font-medium text-[#C82E6F]">
                   {benefit.englishTitle}
                 </p>
-                <h3 className="font-heading text-xl font-semibold text-[#482719]">
+                <h3 className="font-heading text-lg font-semibold text-[#482719]">
                   {benefit.title}
                 </h3>
-                <p className="text-sm text-[#704938] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#704938] leading-relaxed">
                   {benefit.description}
                 </p>
               </div>
             </motion.div>
           ))}
         </div>
-
-        <p className="mt-6 text-center text-xs text-[#704938]/90">
-          ข้อความและข้อกล่าวอ้างเพิ่มเติมอื่น ๆ (เช่น Sensitive Skin) อยู่ระหว่างการตรวจสอบความถูกต้องจากแบรนด์ก่อนเผยแพร่อย่างเป็นทางการ
-        </p>
       </div>
     </section>
   );
