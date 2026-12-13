@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Mitr", "Prompt", system-ui, sans-serif;
+  --font-serif-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "Prompt", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #FFF7D6;
+  --color-cream-soft: #FFFBEB;
+  --color-chumill-pink: #F15B98;
+  --color-chumill-pink-deep: #D93D7E;
+  --color-honey-gold: #F6BE45;
+  --color-cocoa: #482719;
+  --color-cocoa-muted: #704938;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-cocoa);
+    background-color: var(--color-cream);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
+@keyframes chumill-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(2deg);
+  }
+}
+
+@keyframes chumill-sparkle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+.animate-float-gentle {
+  animation: chumill-float 5.5s ease-in-out infinite;
+}
+
+.animate-sparkle-gentle {
+  animation: chumill-sparkle 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-gentle,
+  .animate-sparkle-gentle {
+    animation: none !important;
+  }
+}

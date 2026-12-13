@@ -1,0 +1,6 @@
+{
+  "name": "ChuMill — Mochi Honey Vanilla Scrub",
+  "description": "สครับน้ำผึ้งวานิลลา เนื้อวิปครีม โมจิ ฮันนี่ วานิลลา สครับ จากแบรนด์ ChuMill ความละมุนที่อยากให้ผิวได้สัมผัส",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
